@@ -134,14 +134,14 @@ function verificarPar(){
             pontosJogador2 = pontosJogador2 + 1;
         }
 
-    primeiraCarta = null;
-    segundaCarta = null
-    atualizarTela()
+        primeiraCarta = null;
+        segundaCarta = null
+        atualizarTela()
 
-    // Verifica se todos os 8 pares foram encontrados
-    if(pontosJogador1 + pontosJogador2 === 8){
+        // Verifica se todos os 8 pares foram encontrados
+        if(pontosJogador1 + pontosJogador2 === 8){
         setTimeout(finalizarPartida,500);
-    }
+        }
     }else{
         // Errou o par: trava o clique e espera 1 segundo para desvirar
         travarTabuleiro = true;
