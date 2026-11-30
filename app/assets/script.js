@@ -35,15 +35,15 @@ function iniciarJogo() {
     atualizarTela();
 
     // Esconde a tela de resultado final (se estiver aberta)
-   var modalFim = document.getElementById('modal-fim');
+   const modalFim = document.getElementById('modal-fim');
    if(modalFim){
         modalFim.style.display = 'none';
    }
 
    // Junta a lista duas vezes para formar o baralho. cartas.length = 8 que e
    // a quantidade de cartas do array "cartas" se  i for < 8 i++ 
-   var baralho = [];
-   for (var i = 0; i < cartas.length; i++) {
+   const baralho = [];
+   for (let i = 0; i < cartas.length; i++) {
         //a cada volta do laço salva 2 cartas em baralho[] a original e uma copia
        baralho.push(cartas[i]);
        baralho.push(cartas[i]);
@@ -51,33 +51,32 @@ function iniciarJogo() {
 
    //embaralha as cartas de trás pra frente
    //baralho.length = 16 ( var i = baralho.length - 1) então ele começa a contagem do 15
-   for(var i = baralho.length - 1; i > 0; i--){
+   for(let i = baralho.length - 1; i > 0; i--){
         //e sorteado uma posição aleatoria j, entre 0 e o valor atual de i
         //Math.random() gera um numero quebrado aleatorio entre 0 e 0.999.
         //* (i + 1)) multiplica esse numero pelo tamanho do trecho que ainda não foi embaralhado se i = 15 multiplica por 16
         // Math.floor tira as casas decimais e arrendonda pra baixo
-        var j = Math.floor(Math.random() * (i + 1));
-        var temp = baralho[i]; 
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = baralho[i]; 
         baralho[i] = baralho[j]; 
         baralho[j] = temp; 
-
-   }
+    }
 
    //pega minha div vazia com id(tabuleiro) e limpar qualquer carta anterior
-   var tabuleiro = document.getElementById('tabuleiro');
+   const tabuleiro = document.getElementById('tabuleiro');
    tabuleiro.innerHTML = '';
 
    //Como o baralho já foi duplicado e embaralhado, esse laço se repete 16 vezes 
    // (uma para cada posição do array)
-   for(var i = 0; i < baralho.length; i++){
+   for(let i = 0; i < baralho.length; i++){
     //cria uma div nova e coloca a classe "carta" e adciona e ala um etiqueta invisivel 
     // "data-imagem" com o nome da figura sorteada para aquela posição.
-    var carta = document.createElement('div');
+    const carta = document.createElement('div');
     carta.className = 'carta';
     carta.setAttribute('data-imagem', baralho[i]);
 
     //Cria a tag <img> já apontando para a imagem da carta fechada (carta_virada_para_baixo.png).
-    var imagem = document.createElement('img');
+    const imagem = document.createElement('img');
     imagem.src = 'app/assets/img/carta_virada_para_baixo.png';
     imagem.alt = 'Carta virada para baixo';
 
@@ -104,8 +103,8 @@ function clickNaCarta() {
     }
 
     // Mostra a imagem da carta clicada
-    var nomeImagem = this.getAttribute('data-imagem');
-    var img = this.querySelector('img');
+    const nomeImagem = this.getAttribute('data-imagem');
+    const img = this.querySelector('img');
     img.src = 'app/assets/img/' + nomeImagem;
     this.classList.add('virada');
 
@@ -120,8 +119,8 @@ function clickNaCarta() {
 
 // 5. Função que compara as duas cartas viradas
 function verificarPar(){
-    var img1 = primeiraCarta.getAttribute('data-imagem')
-    var img2 = segundaCarta.getAttribute('data-imagem');
+    const img1 = primeiraCarta.getAttribute('data-imagem')
+    const img2 = segundaCarta.getAttribute('data-imagem');
 
     if (img1 === img2) {
         // ACERTOU O PAR
@@ -180,8 +179,8 @@ function atualizarTela(){
     document.getElementById('pontos-j2').innerText = pontosJogador2;
     document.getElementById('indicador-vez').innerText = 'Vez do jogador ' + jogadorAtual;
 
-    var cardJ1 = document.getElementById('card-j1');
-    var cardJ2 = document.getElementById('card-j2');
+    const cardJ1 = document.getElementById('card-j1');
+    const cardJ2 = document.getElementById('card-j2');
 
     if(jogadorAtual == 1){
         cardJ1.classList.add('ativo');
@@ -194,7 +193,7 @@ function atualizarTela(){
 
 // mostra o resultado final da partida
 function finalizarPartida(){
-    var textoResultado = '';
+    let textoResultado = '';
 
     if(pontosJogador1  > pontosJogador2 ){
         textoResultado = 'Jogador 1 venceu! ' + pontosJogador1 + ' x ' + pontosJogador2;
