@@ -93,6 +93,6 @@ Como o projeto utiliza apenas tecnologias nativas da web, não há necessidade d
 
 ## 👥 Equipe
 
-* **Integrante 1** - [Link do GitHub]
-* **Integrante 2** - [Link do GitHub]
-* **Integrante 3** - [Link do GitHub]
+* **Integrante 1** - Pedro Simão de Oliveira Soares
+* **Integrante 2** - Emilly Vitória Dantas Ferreira
+* **Integrante 3** - Diego Dantas Almeida
